@@ -193,6 +193,77 @@ ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_ge
 ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai . # The genome index from samtools faidx
 ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict . # The sequence dictionary from CreateSequenceDictionary
 ```
+3. Generate  GVCFs file with HaplotypeCaller for all the RG.bam files using shell script:
+```
+nano gvcf_call.sh
+```
+The shell script is:
+```
+
+for BAM in *_sorted.RG.bam; do
+        SAMPLENAME=$(basename "$BAM" | sed 's/-trimmed_sorted.RG.bam$//')
+        /pickett_shared/software/gatk-4.2.6.1/gatk \
+                --java-options "-Xmx4G" \
+                HaplotypeCaller \
+                -R solenopsis_invicta_genome.fa.gz \
+                -I $BAM \
+                -O ${SAMPLENAME}_NC_052664.1.g.vcf \
+                -bamout ${SAMPLENAME}_sorted_NC_052664.1.RG.realigned.bam \
+                -L NC_052664.1\
+                -ERC GVCF
+done
+```
+Then run the shell script:
+```
+bash gvcf_call.sh
+```
+Then gvcf files for all the samples are generated.
+
+5. CombineGVCFs
+
+```
+cd ..
+mkdir 5_gatk_combine
+cd 5_gatk_combine
+```
 
 
+```
+# symlink our reference genome and required other supporting files
+ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
 
+# create symlinks to the GVCFs
+ln -s $(readlink -e ../4_gatk/*.g.vcf) .
+```
+
+provide all of the files to GATK is by creating a file that lists all of them, then giving that file to CombineGVCFs.
+```
+# create the sample list
+ls *.g.vcf > sample.list
+
+# run CombineGVCFs
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	CombineGVCFs \
+	-R solenopsis_invicta_genome.fa.gz \
+	--variant sample.list \
+	-O solenopsis_combined.g.vcf
+```
+
+6. Calculate the genotypes from the combined GVCF file using GATK ```GenotypeGVCFs```
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	GenotypeGVCFs \
+	-R solenopsis_invicta_genome.fa.gz  \
+	-V solenopsis_combined.g.vcf \
+	-O solenopsis_combined.vcf
+```
+
+After we got the results,use bcftools to see how many SNPs we got. Use bcftools stats to create a summary of the VCF, then view it with something like less. Look for a line that says "number of SNPs:"
+
+```
+spack load bcftools
+
+bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
+
+less solenopsis_combined.vcf.stats.txt
+```
