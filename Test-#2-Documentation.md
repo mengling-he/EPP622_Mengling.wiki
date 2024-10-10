@@ -157,7 +157,7 @@ spack load openjdk@11.0.8_10
 spack load samtools@1.15.1
 
 for BAM in *_sorted.bam; do
-        SAMPLENAME=$(basename "$BAM" | sed 's/trimmed_sorted.bam $//')
+        SAMPLENAME=$(basename "$BAM" | sed 's/_sorted.bam $//')
         /pickett_shared/software/gatk-4.2.6.1/gatk AddOrReplaceReadGroups \
                         --INPUT $BAM \
                         --OUTPUT ${SAMPLENAME}_sorted.RG.bam \
