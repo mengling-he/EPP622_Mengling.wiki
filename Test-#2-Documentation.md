@@ -270,3 +270,45 @@ bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
 
 less solenopsis_combined.vcf.stats.txt
 ```
+
+7. Filtering
+
+After we get the combined vcd file, we use need to filter our data with the recommended SNP parameters. 
+
+First we create a new directory in the working directory and enter into that directory,  link the reference and combined VCF files from the last step.
+
+```
+cd ..
+mkdir 6_filter
+cd 6_filter
+
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_invicta_genome*) .
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf*) . # this will link your combined VCF and the matching stats file
+```
+Then, we run VariantFiltration on the combined vcf file.
+
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+        VariantFiltration \
+        -R solenopsis_invicta_genome.fa.gz  \
+        -V solenopsis_combined.vcf \
+        -O solenopsis_combined.GATKfilters.vcf \
+        --filter-name "QD_filter" --filter-expression "QD < 2.0" \
+        --filter-name "FS_filter" --filter-expression "FS > 60.0" \
+        --filter-name "MQ_filter" --filter-expression "MQ < 40.0" \
+        --filter-name "SOR_filter" --filter-expression "SOR > 4.0" \
+        --filter-name "MQRankSum" --filter-expression "MQRankSum < -12.5" \
+        --filter-name "ReadPosRankSum" --filter-expression "ReadPosRankSum < -8.0"
+```
+
+After we got the solenopsis_combined.GATKfilters.vcf file, we can use bcftools to  look at only those sites that passed our filtered. 
+
+```
+spack load bcftools
+bcftools stats -f "PASS,." solenopsis_combined.GATKfilters.vcf > solenopsis_combined.GATKfilters.vcf.stats.txt
+```
+```
+grep 'number of SNPs:' *stats.txt
+grep 'number of indels' *stats.txt
+```
+
