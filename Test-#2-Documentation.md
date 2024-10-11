@@ -142,7 +142,7 @@ for file in *_sorted.bam
 done
 ```
 
-then view the stats file using ```cat```
+then view the stats file using ```cat``` or ```less```.
 
 
 
@@ -196,7 +196,51 @@ ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_ge
 ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz.fai . # The genome index from samtools faidx
 ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.dict . # The sequence dictionary from CreateSequenceDictionary
 ```
-3. Generate  GVCFs file with HaplotypeCaller for all the RG.bam files using shell script:
+3. Call variant using ```HaplotypeCaller``` using all the RG.bam files by nano and bash the script "vcf_call.sh "
+
+```
+nano vcf_call.sh 
+```
+the 'vcf_call.sh ' is :
+```
+for BAM in *_sorted.RG.bam; do
+        SAMPLENAME=$(basename "$BAM" | sed 's/-trimmed_sorted.RG.bam$//')
+        echo $SAMPLENAME
+        /pickett_shared/software/gatk-4.2.6.1/gatk \
+                        --java-options "-Xmx4G" \
+                        HaplotypeCaller \
+                        -R solenopsis_invicta_genome.fa.gz \
+                        -I $BAM\
+                        -O ${SAMPLENAME}_NC_052664.1.vcf \
+                        -bamout ${SAMPLENAME}_sorted_NC_052664.1.RG.realigned.bam  \
+                        -L NC_052664.1  
+done
+
+```
+Then run it using bash:
+```
+bash vcf_call.sh 
+```
+
+4. Check the files by 
+
+```
+for file in *.1.vcf
+ do 
+ bcftools stats $file > $file.stats
+ done
+```
+
+
+
+
+
+
+
+
+
+## Combine GVCFs file.
+1. Generate  GVCFs file with HaplotypeCaller for all the RG.bam files using shell script:
 ```
 nano gvcf_call.sh
 ```
@@ -222,16 +266,14 @@ bash gvcf_call.sh
 ```
 Then gvcf files for all the samples are generated.
 
-5. CombineGVCFs
+2. CombineGVCFs
 
+Create a new directory in the working directory and enter into that directory,  link the reference and GVCF files from the last step.
 ```
 cd ..
 mkdir 5_gatk_combine
 cd 5_gatk_combine
-```
 
-
-```
 # symlink our reference genome and required other supporting files
 ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
 
@@ -239,7 +281,7 @@ ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
 ln -s $(readlink -e ../4_gatk/*.g.vcf) .
 ```
 
-provide all of the files to GATK is by creating a file that lists all of them, then giving that file to CombineGVCFs.
+Creating a file that lists all of the GVCF files, then giving that file to ```CombineGVCFs```.
 ```
 # create the sample list
 ls *.g.vcf > sample.list
@@ -252,7 +294,7 @@ ls *.g.vcf > sample.list
 	-O solenopsis_combined.g.vcf
 ```
 
-6. Calculate the genotypes from the combined GVCF file using GATK ```GenotypeGVCFs```
+3. Calculate the genotypes from the combined GVCF file using GATK ```GenotypeGVCFs```
 ```
 /pickett_shared/software/gatk-4.2.6.1/gatk \
 	GenotypeGVCFs \
@@ -261,7 +303,7 @@ ls *.g.vcf > sample.list
 	-O solenopsis_combined.vcf
 ```
 
-After we got the results,use bcftools to see how many SNPs we got. Use bcftools stats to create a summary of the VCF, then view it with something like less. Look for a line that says "number of SNPs:"
+After we got the results,use bcftools to see how many SNPs we got. Use bcftools stats to create a summary of the VCF, then view it .
 
 ```
 spack load bcftools
@@ -271,9 +313,9 @@ bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
 less solenopsis_combined.vcf.stats.txt
 ```
 
-7. Filtering
+4. Filtering
 
-After we get the combined vcd file, we use need to filter our data with the recommended SNP parameters. 
+After we get the combined vcf file, we use need to filter our data with the recommended SNP parameters. 
 
 First we create a new directory in the working directory and enter into that directory,  link the reference and combined VCF files from the last step.
 
@@ -283,7 +325,7 @@ mkdir 6_filter
 cd 6_filter
 
 ln -s $(readlink -e ../5_gatk_combine/solenopsis_invicta_genome*) .
-ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf*) . # this will link your combined VCF and the matching stats file
+ln -s $(readlink -e ../5_gatk_combine/solenopsis_combined.vcf*) .
 ```
 Then, we run VariantFiltration on the combined vcf file.
 
@@ -301,14 +343,25 @@ Then, we run VariantFiltration on the combined vcf file.
         --filter-name "ReadPosRankSum" --filter-expression "ReadPosRankSum < -8.0"
 ```
 
-After we got the solenopsis_combined.GATKfilters.vcf file, we can use bcftools to  look at only those sites that passed our filtered. 
-
+After we got the solenopsis_combined.GATKfilters.vcf file, we can use bcftools to  see how many SNPs and indels pass the filtering criteria . Use bcftools stats to create a summary of the VCF, then view it .
 ```
 spack load bcftools
 bcftools stats -f "PASS,." solenopsis_combined.GATKfilters.vcf > solenopsis_combined.GATKfilters.vcf.stats.txt
+less solenopsis_combined.GATKfilters.vcf.stats.txt
 ```
+which will give us the output
+
 ```
-grep 'number of SNPs:' *stats.txt
-grep 'number of indels' *stats.txt
+# SN    [2]id   [3]key  [4]value
+SN      0       number of samples:      4
+SN      0       number of records:      3635
+SN      0       number of no-ALTs:      0
+SN      0       number of SNPs: 3173
+SN      0       number of MNPs: 0
+SN      0       number of indels:       468
+SN      0       number of others:       0
+SN      0       number of multiallelic sites:   60
+SN      0       number of multiallelic SNP sites:       2
+
 ```
 
