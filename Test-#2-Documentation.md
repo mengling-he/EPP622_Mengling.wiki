@@ -147,7 +147,9 @@ then view the stats file using ```cat```
 
 ## Calling variants
 
-1.  Before Calling Variants, add read groups by write a shell script:
+1.  Adding read groups
+
+Before Calling Variants, add read groups by write a shell script:
 ```
 nano addRGs.sh 
 ```
