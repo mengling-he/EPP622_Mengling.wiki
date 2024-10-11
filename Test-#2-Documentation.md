@@ -136,8 +136,9 @@ bash mapping.sh
 5. Extract stats from sorted.bam files using samtools flagstat and output to a separate file.
 ```
 spack load samtools@1.15.1
-for file in *_sorted.bam; do
-    samtools flagstat "$file" > "${file}.stats"
+for file in *_sorted.bam
+    do
+    samtools flagstat $file > $file.stats
 done
 ```
 
