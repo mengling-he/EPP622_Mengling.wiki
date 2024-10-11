@@ -231,6 +231,16 @@ for file in *.1.vcf
  done
 ```
 
+5.  Using IGV to visulize
+Firstly, on my local laptop, use ```scp``` to transfer the files
+```
+scp mhe8@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa .
+scp mhe8@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.fai .
+scp mhe8@sphinx.ag.utk.edu://pickett_sphinx/teaching/EPP622_2024/test2/analysis/mhe8/4_gatk_2/SRR6922141_1_sorted_NC_052664.1.RG.\* .
+scp mhe8@sphinx.ag.utk.edu://pickett_sphinx/teaching/EPP622_2024/test2/analysis/mhe8/4_gatk_2/SRR6922141_1-trimmed_sorted.RG.\* .
+```
+navigate to the [Online IGV app](https://igv.org/app/). Click Genome and choose the .fa file,and .fa.fai file on local;
+Next, click Track and select .RG.bam and RG.bam.bai file. And then see the tracks on the website.
 
 
 
