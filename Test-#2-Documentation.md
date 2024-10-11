@@ -232,6 +232,7 @@ for file in *.1.vcf
 ```
 
 5.  Using IGV to visulize
+
 Firstly, on my local laptop, use ```scp``` to transfer the files
 ```
 scp mhe8@sphinx.ag.utk.edu:/pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa .
