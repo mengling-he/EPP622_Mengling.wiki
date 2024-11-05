@@ -1,5 +1,14 @@
 # structural variants and/or vcf files
 
+## fastqc
+
+
+
+## read mapping
+
+
+
+## variant calling
 
 
 
