@@ -230,7 +230,7 @@ Tot	DEL	DUP	INS	INV	TRA
 
 This is done by:
 ```
-num_reads=$(wc -l <microcitrus_australasica_nanopore.4.fastq)
+(fastqc) [mhe8@login1 1_flye]$ num_reads=$(wc -l </lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq)
 (fastqc) [mhe8@login1 1_flye]$ num_reads=$((num_reads / 4))
 (fastqc) [mhe8@login1 1_flye]$ echo "Number of reads: $num_reads"
 ```
