@@ -424,7 +424,8 @@ the output is:
 ```
 cat assembly.compleasm/summary.txt
 ```
-We can see the summary as below,  it gives the BUSCO analysis for two different lineages: Eukaryota and Eudicots.
+We can see the summary as below,  it gives the BUSCO analysis for two different lineages: Eukaryota and Eudicots. Based on the results we know that 15.29%/11.91% of the complete single-copy BUSCOs, which is quite low, suggest that the assembly could benefit from further polishing or refinement.
+
 ```
 ## lineage: eukaryota_odb10
 S:15.29%, 39
