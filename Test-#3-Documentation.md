@@ -97,7 +97,7 @@ ln -s /lustre/isaac/proj/UTK0318/dogwood_genome/raw_data/AppSpring_1.0.0_Hap1.Ch
 
 conda activate minimap2
 
-nano run_ minimap2.qsh
+nano run_minimap2.qsh
 ```
 
 
@@ -123,7 +123,7 @@ minimap2 -ax map-hifi -t 47 AppSpring_1.0.0_Hap1.Chr11.mmi CherBrave_Run1_m64310
 
 
 ```
-sbatch minimap2.qsh
+sbatch run_minimap2.qsh
 
 nano run_samtools.qsh
 ```
