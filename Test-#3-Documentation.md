@@ -48,7 +48,7 @@ mkdir structural_variants
 cd structural_variants
 ```
 
-## fastqc
+## 1. fastqc
 First, do the fastqc on the fastq  files:
 ```
 mkdir 1_fastqc
@@ -85,7 +85,7 @@ fastqc -t 3 $infile
 sbatch run_fastqc.qsh
 ```
 
-## read mapping
+## 2. read mapping
 
 Then,  use minimap2 to map the read, then use ```samtools``` to Convert sam file to sorted bam file. 
 ```
@@ -155,7 +155,7 @@ sbatch run_samtools.qsh
 Now, we got the bam files.
 
 
-## variant calling using Sniffles
+## 3. variant calling using Sniffles
 
 First, make new directory named "3_sniffles", and enter the folder; create a new environment named sniffles and activate this environment; then, create symbolic link to the bam files and reference genome. Write a .qsh script (run_sniffles.qsh) for the sniffles to run.
 
