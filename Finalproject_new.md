@@ -560,7 +560,7 @@ combo.trim.contigs.good.unique.good.filter.count_table
 
 ## Pre-cluster
 
-### 1. 
+### 1. pre cluster
 
 ```
 cd ../04_precluster/
@@ -595,6 +595,7 @@ pre.cluster(fasta=combo.trim.contigs.good.unique.good.filter.unique.fasta, count
 quit()
 ```
 
+### 2. remove chimera
 
 
 
