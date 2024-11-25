@@ -38,16 +38,16 @@ cd ../analysis
 ```
 
 
+transfer fastq file to Isaac.
 
 ### 1. contig
 
 #### generate combo.file for mothur
 
 ```
-mkdir 01_combofile
-cd 01_combofile/
-ln -s /pickett_sphinx/teaching/EPP622_2024/final/mhe8/raw_data/fastqfiles/*.fastq .
-nano run_combo.sh
+mkdir 01_contig
+cd 01_contig/
+ln -s ../../rawdata/*fastq .
 bash run_combo.sh 
 ```
 
@@ -68,14 +68,7 @@ done
 ```
 #### make contig using mothur
 ```
-cd ..
-mkdir 02_contig
-cd 02_contig
-ln -s ../01_combofile/combo.file 
-```
-
-```
-spack load mothur
+module load mothur
 mothur
 ```
 
