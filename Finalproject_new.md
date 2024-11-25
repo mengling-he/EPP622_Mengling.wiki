@@ -160,14 +160,14 @@ combo.trim.contigs.summary
 
 
 
-## Processing improved sequences
+## Improving sequences
 ```
 cd ../02_improvesequence
 ln -s ../01_contig/combo.trim.contigs.fasta
 ln -s ../01_contig/combo.contigs.count_table
 ```
 
-### screen
+### 1. screen
 ```
 sbatch run_2.1screen.qsh
 ```
@@ -244,7 +244,7 @@ combo.trim.contigs.good.summary
 ```
 
 
-### Unique sequence
+### 2. Unique sequence
 ```
 sbatch run_2.2unique.qsh
 ```
@@ -309,7 +309,7 @@ combo.trim.contigs.good.unique.summary
 ## Alignment
 
 
-### for the reference
+### 1. for the reference
 
 ```
 ln -s ../../rawdata/reference/silva.nr_v132.align
@@ -343,7 +343,7 @@ quit()
 
 
 
-### alignment
+### 2. alignment
 
 ```
 ln -s ../02_improvesequence/combo.trim.contigs.good.unique.fasta
