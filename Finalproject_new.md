@@ -560,6 +560,44 @@ combo.trim.contigs.good.unique.good.filter.count_table
 
 ## Pre-cluster
 
+### 1. 
+
+```
+cd ../04_precluster/
+ln -s ../03_alignmemnt/combo.trim.contigs.good.unique.good.filter.unique.fasta
+ln -s ../03_alignmemnt/combo.trim.contigs.good.unique.good.filter.count_table
+sbatch run_4.1precluster.qsh 
+
+```
+
+where sbatch run_4.1precluster.qsh 
+```
+#!/bin/bash
+#SBATCH -J precluster
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.precluster
+```
+
+
+where mothur.precluster:
+```
+pre.cluster(fasta=combo.trim.contigs.good.unique.good.filter.unique.fasta, count=combo.trim.contigs.good.unique.good.filter.count_table, diffs=2)
+
+quit()
+```
+
+
+
+
 
 ## Classify
 
