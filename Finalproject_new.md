@@ -385,6 +385,29 @@ quit()
 
 the result 
 ```
+
+mothur > summary.seqs(fasta=silva.fasta)
+
+Using 56 processors.
+
+		Start	End	NBases	Ambigs	Polymer	NumSeqs
+Minimum:	1	9876	218	0	3	1
+2.5%-tile:	1	13424	291	0	4	5328
+25%-tile:	1	13424	292	0	4	53280
+Median: 	1	13424	292	0	5	106560
+75%-tile:	1	13424	292	0	5	159840
+97.5%-tile:	1	13424	458	1	6	207792
+Maximum:	4225	13424	1520	5	16	213119
+Mean:	1	13423	307	0	4
+# of Seqs:	213119
+
+It took 2 secs to summarize 213119 sequences.
+
+Output File Names:
+silva.summary
+
+
+
 It took 1018 secs to align 4363669 sequences.
 
 [WARNING]: 170132 of your sequences generated alignments that eliminated too many bases, a list is provided in combo.trim.contigs.good.unique.flip.accnos.
