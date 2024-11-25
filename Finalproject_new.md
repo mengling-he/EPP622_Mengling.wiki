@@ -475,7 +475,7 @@ mothur mothur.alignment.filter
 
 and mothur.alignment.filter:
 ```
-screen.seqs(fasta=combo.trim.contigs.good.unique.align, count=combo.trim.contigs.good.count_table, start=***, end=****)
+screen.seqs(fasta=combo.trim.contigs.good.unique.align, count=combo.trim.contigs.good.count_table, start=1, end= 13424)
 
 summary.seqs(fasta=current, count=current)
 
