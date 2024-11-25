@@ -24,7 +24,7 @@ mkdir 06_cluster
 
 ## Reducing sequencing and PCR errors
 
-1. Generate the combo.file for mothur
+### 1. Generate the combo.file for mothur
 ```
 cd 01_contig
 ln -s ../../rawdata/fastqfiles/*.fastq .
@@ -44,7 +44,7 @@ ls *_1.fastq | while read forward; do
 done
 ```
 
-2. 
+### 2. Contig
 ```
 nano mothur.contig 
 ```
@@ -87,6 +87,8 @@ combo.contigs_report
 combo.contigs.count_table
 ```
 
+
+### 3.  Summary
 ```
 sbatch run_1.2summary.qsh
 ```
@@ -152,7 +154,7 @@ ln -s ../01_contig/combo.trim.contigs.fasta
 ln -s ../01_contig/combo.contigs.count_table
 ```
 
-
+### screen
 ```
 sbatch run_2.1screen.qsh
 ```
