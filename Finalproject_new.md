@@ -239,6 +239,35 @@ quit()
 
 
 
+the output:
+```
+Output File Names: 
+combo.trim.contigs.good.unique.fasta
+combo.trim.contigs.good.count_table
+
+
+Using 56 processors.
+
+		Start	End	NBases	Ambigs	Polymer	NumSeqs
+Minimum:	1	50	50	0	2	1
+2.5%-tile:	1	291	291	0	3	356868
+25%-tile:	1	292	292	0	4	3568672
+Median: 	1	292	292	0	5	7137343
+75%-tile:	1	292	292	0	5	10706014
+97.5%-tile:	1	293	293	0	8	13917818
+Maximum:	1	500	500	0	249	14274685
+Mean:	1	292	292	0	4
+# of unique seqs:	4363669
+total # of seqs:	14274685
+
+It took 92 secs to summarize 14274685 sequences.
+
+Output File Names:
+combo.trim.contigs.good.unique.summary
+
+```
+
+
 ## Assessing error rates
 
 
