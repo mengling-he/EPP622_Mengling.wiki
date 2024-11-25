@@ -1,0 +1,190 @@
+## file
+Login Isaac,
+
+```
+cd /lustre/isaac/scratch/mhe8/mothur_finaltest
+mkdir analysis  
+mkdir rawdata
+```
+Download all fastq data into folder raw data.
+
+
+create folders for analysis:
+
+```
+cd analysis
+mkdir 01_contig  
+mkdir 02_improvesequence  
+mkdir 03_alignmemnt  
+mkdir 04_precluster  
+mkdir 05_classify  
+mkdir 06_cluster
+```
+
+
+## Reducing sequencing and PCR errors
+
+1. Generate the combo.file for mothur
+```
+cd 01_contig
+ln -s ../../rawdata/fastqfiles/*.fastq .
+nano run_combo.sh
+bash run_combo.sh 
+```
+where run_combo.sh is
+```
+ls *_1.fastq | while read forward; do 
+    reverse="${forward/_1.fastq/_2.fastq}" 
+    if [ -f "$reverse" ]; then 
+        sample=$(basename "$forward" _1.fastq)
+        echo -e "${sample}\t$(pwd)/${forward}\t$(pwd)/${reverse}" >> combo.file
+    else 
+	echo "Warning: Reverse file missing for $forward" >&2
+    fi 
+done
+```
+
+2. 
+```
+nano mothur.contig 
+```
+
+
+```
+make.contigs(file=combo.file)
+quit()
+```
+
+```
+sbatch run_contig.qsh 
+
+```
+where run_contig.qsh:
+```
+#!/bin/bash
+#SBATCH -J contig
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.contig
+
+```
+The result is :
+```
+It took 463 secs to process 16375645 sequences.
+
+Output File Names: 
+combo.trim.contigs.fasta
+combo.scrap.contigs.fasta
+combo.contigs_report
+combo.contigs.count_table
+```
+
+```
+sbatch run_1.2summary.qsh
+```
+where run_1.2summary.qsh:
+```
+#!/bin/bash
+#SBATCH -J summaryseq
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.summaryseq
+```
+
+
+and mothur.summaryseq:
+```
+summary.seqs(fasta=combo.trim.contigs.fasta, count=combo.contigs.count_table)
+quit()
+```
+
+The output is:
+
+```
+Using 56 processors.
+
+		Start	End	NBases	Ambigs	Polymer	NumSeqs
+Minimum:	1	35	35	0	2	1
+2.5%-tile:	1	291	291	0	3	409392
+25%-tile:	1	292	292	0	4	4093912
+Median: 	1	292	292	0	5	8187823
+75%-tile:	1	292	292	0	5	12281734
+97.5%-tile:	1	293	293	11	8	15966254
+Maximum:	1	500	500	94	249	16375645
+Mean:	1	292	292	0	4
+# of unique seqs:	16375645
+total # of seqs:	16375645
+
+It took 347 secs to summarize 16375645 sequences.
+
+Output File Names:
+combo.trim.contigs.summary
+```
+
+
+
+
+
+
+
+
+
+## Processing improved sequences
+```
+cd ../02_improvesequence
+ln -s ../01_contig/combo.trim.contigs.fasta
+ln -s ../01_contig/combo.contigs.count_table
+```
+
+
+```
+sbatch run_2.1screen.qsh
+```
+
+where run_2.1screen.qsh:
+```
+#!/bin/bash
+#SBATCH -J screen
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.screen
+```
+and mothur.screen:
+```
+screen.seqs(fasta=combo.trim.contigs.fasta, count=combo.contigs.count_table, maxambig=0, minlength=50)
+get.current()
+summary.seqs(count=current)
+quit()
+```
+
+
+
+## Assessing error rates
+
+
+
+## Preparing for analysis
