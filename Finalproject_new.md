@@ -9,6 +9,16 @@ mkdir rawdata
 Download all fastq data into folder raw data.
 
 
+
+
+for reference file:
+
+```
+mkdir rawdata/reference
+tar -xzvf silva.nr_v132.tgz
+```
+
+
 create folders for analysis:
 
 ```
@@ -20,6 +30,9 @@ mkdir 04_precluster
 mkdir 05_classify  
 mkdir 06_cluster
 ```
+
+
+
 
 
 ## Reducing sequencing and PCR errors
