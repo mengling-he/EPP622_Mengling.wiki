@@ -309,10 +309,84 @@ combo.trim.contigs.good.unique.summary
 ## Alignment
 
 
+### for the reference
+
 ```
 ln -s ../../rawdata/reference/silva.nr_v132.align
 ln -s ../../rawdata/reference/silva.nr_v132.tax
+sbatch run_3.1pcrreference.qsh 
 ```
+
+where nano mothur.pcr.reference:
+```
+#!/bin/bash
+#SBATCH -J pcr_reference
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.pcr.reference
+```
+
+where mothur.pcr.reference:
+```
+pcr.seqs(fasta=silva.nr_v132.align, start=11895, end=25318, keepdots=F)
+quit()
+```
+
+
+
+
+### alignment
+
+```
+ln -s ../02_improvesequence/combo.trim.contigs.good.unique.fasta
+ln -s ../02_improvesequence/combo.trim.contigs.good.count_table
+sbatch run_3.2alignmnet.qsh 
+```
+
+where run_3.2alignmnet.qsh:
+```
+#!/bin/bash
+#SBATCH -J alignment
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur_alignment
+```
+
+where mothur_alignment:
+```
+rename.file(input=silva.nr_v132.pcr.align, new=silva.fasta)
+
+summary.seqs(fasta=silva.fasta)
+
+align.seqs(fasta=combo.trim.contigs.good.unique.fasta, reference=silva.fasta)
+
+summary.seqs(fasta=combo.trim.contigs.good.unique.align, count=combo.trim.contigs.good.count_table)
+
+quit()
+```
+
+
+
+
+
+
+
 
 
 
