@@ -304,6 +304,19 @@ combo.trim.contigs.good.unique.summary
 ```
 
 
+
+
+## Alignment
+
+
+```
+ln -s ../../rawdata/reference/silva.nr_v132.align
+ln -s ../../rawdata/reference/silva.nr_v132.tax
+```
+
+
+
+
 ## Assessing error rates
 
 
