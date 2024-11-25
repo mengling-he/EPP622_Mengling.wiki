@@ -182,6 +182,36 @@ quit()
 ```
 
 
+### Unique sequence
+```
+sbatch run_2.2unique.qsh
+```
+
+where run_2.2unique.qsh:
+```
+#!/bin/bash
+#SBATCH -J unique_mothur
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.unique
+```
+and mothur.unique:
+```
+unique.seqs(fasta=combo.trim.contigs.good.fasta, count=combo.contigs.good.count_table)
+summary.seqs(count=combo.trim.contigs.good.count_table)
+quit()
+```
+
+
+
 
 ## Assessing error rates
 
