@@ -597,6 +597,67 @@ quit()
 
 ### 2. remove chimera
 
+```
+sbatch run_4.2chimera.qsh
+```
+where run_4.2chimera.qsh:
+```
+#!/bin/bash
+#SBATCH -J chimera
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.chimera 
+```
+
+where mothur.chimera:
+```
+chimera.vsearch(fasta=combo.trim.contigs.good.unique.good.filter.unique.precluster.fasta, count=combo.trim.contigs.good.unique.good.filter.unique.precluster.count_table, dereplicate=t)
+
+summary.seqs(fasta=current, count=current)
+
+quit()
+```
+
+
+
+
+
+
+
+result:
+```
+Using combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.count_table as input file for the count parameter.
+Using combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.fasta as input file for the fasta parameter.
+
+Using 56 processors.
+
+		Start	End	NBases	Ambigs	Polymer	NumSeqs
+Minimum:	1	1567	240	0	3	1
+2.5%-tile:	1	1567	291	0	4	320657
+25%-tile:	1	1567	292	0	4	3206570
+Median: 	1	1567	292	0	5	6413140
+75%-tile:	1	1567	292	0	5	9619709
+97.5%-tile:	1	1567	293	0	8	12505622
+Maximum:	1	1567	494	0	49	12826278
+Mean:	1	1567	292	0	4
+# of unique seqs:	2625342
+total # of seqs:	12826278
+
+It took 71 secs to summarize 12826278 sequences.
+
+Output File Names:
+combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.summary
+
+
+```
 
 
 
