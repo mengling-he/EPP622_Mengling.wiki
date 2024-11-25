@@ -386,7 +386,42 @@ quit()
 
 
 
+### 3. post alignment screen
 
+```
+sbatch run_alinmentfilter.qsh
+```
+
+where run_alinmentfilter.qsh:
+
+```
+#!/bin/bash
+#SBATCH -J filtersceeen
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.alignment.filter
+```
+
+and mothur.alignment.filter:
+```
+screen.seqs(fasta=combo.trim.contigs.good.unique.align, count=combo.trim.contigs.good.count_table, start=***, end=****)
+
+summary.seqs(fasta=current, count=current)
+
+filter.seqs(fasta=combo.trim.contigs.good.unique.good.align, vertical=T, trump=.)
+
+unique.seqs(fasta=good.trim.contigs.good.unique.good.filter.fasta, count=combo.trim.contigs.good.good.count_table)
+
+quit()
+```
 
 
 
