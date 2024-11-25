@@ -424,6 +424,46 @@ quit()
 ```
 
 
+the result 
+```
+It took 1018 secs to align 4363669 sequences.
+
+[WARNING]: 170132 of your sequences generated alignments that eliminated too many bases, a list is provided in combo.trim.contigs.good.unique.flip.accnos.
+[NOTE]: 120009 of your sequences were reversed to produce a better alignment.
+
+It took 1019 seconds to align 4363669 sequences.
+
+Output File Names: 
+combo.trim.contigs.good.unique.align
+combo.trim.contigs.good.unique.align_report
+combo.trim.contigs.good.unique.flip.accnos
+
+
+mothur > summary.seqs(fasta=combo.trim.contigs.good.unique.align, count=combo.trim.contigs.good.count_table)
+
+Using 56 processors.
+
+		Start	End	NBases	Ambigs	Polymer	NumSeqs
+Minimum:	0	0	0	0	1	1
+2.5%-tile:	1	13424	289	0	3	356868
+25%-tile:	1	13424	292	0	4	3568672
+Median: 	1	13424	292	0	5	7137343
+75%-tile:	1	13424	292	0	5	10706014
+97.5%-tile:	1	13424	293	0	8	13917818
+Maximum:	13424	13424	496	0	49	14274685
+Mean:	105	13318	287	0	4
+# of unique seqs:	4363669
+total # of seqs:	14274685
+
+It took 131 secs to summarize 14274685 sequences.
+
+Output File Names:
+combo.trim.contigs.good.unique.summary
+
+
+```
+
+
 
 
 ## Assessing error rates
