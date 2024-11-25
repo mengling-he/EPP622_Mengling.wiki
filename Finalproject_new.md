@@ -488,6 +488,74 @@ quit()
 
 
 
+The result:
+```
+It took 94 secs to screen 4363669 sequences, removed 281499.
+
+/******************************************/
+Running command: remove.seqs(accnos=combo.trim.contigs.good.unique.bad.accnos.temp, count=combo.trim.contigs.good.count_table)
+Removed 422343 sequences from combo.trim.contigs.good.count_table.
+
+Output File Names:
+combo.trim.contigs.good.pick.count_table
+
+/******************************************/
+
+Output File Names:
+combo.trim.contigs.good.unique.good.align
+combo.trim.contigs.good.unique.bad.accnos
+combo.trim.contigs.good.good.count_table
+
+
+It took 158 secs to screen 4363669 sequences.
+
+mothur > summary.seqs(fasta=current, count=current)
+Using combo.trim.contigs.good.good.count_table as input file for the count parameter.
+Using combo.trim.contigs.good.unique.good.align as input file for the fasta parameter.
+
+Using 56 processors.
+
+		Start	End	NBases	Ambigs	Polymer	NumSeqs
+Minimum:	1	13424	240	0	3	1
+2.5%-tile:	1	13424	291	0	3	346309
+25%-tile:	1	13424	292	0	4	3463086
+Median: 	1	13424	292	0	5	6926172
+75%-tile:	1	13424	292	0	5	10389257
+97.5%-tile:	1	13424	293	0	8	13506034
+Maximum:	1	13424	494	0	49	13852342
+Mean:	1	13424	292	0	4
+# of unique seqs:	4082170
+total # of seqs:	13852342
+
+It took 123 secs to summarize 13852342 sequences.
+
+Output File Names:
+combo.trim.contigs.good.unique.good.summary
+
+
+
+It took 28 secs to filter 4082170 sequences.
+
+
+
+Length of filtered alignment: 1567
+Number of columns removed: 11857
+Length of the original alignment: 13424
+Number of sequences used to construct filter: 4082170
+
+Output File Names: 
+combo.filter
+combo.trim.contigs.good.unique.good.filter.fasta
+
+
+
+
+Output File Names: 
+combo.trim.contigs.good.unique.good.filter.unique.fasta
+combo.trim.contigs.good.unique.good.filter.count_table
+
+```
+
 
 
 ## Pre-cluster
