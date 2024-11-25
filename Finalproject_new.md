@@ -186,6 +186,29 @@ quit()
 
 the result 
 ```
+
+It took 27 secs to screen 16375645 sequences, removed 2100960.
+
+/******************************************/
+Running command: remove.seqs(accnos=combo.trim.contigs.bad.accnos.temp, count=combo.contigs.count_table)
+Removed 2100960 sequences from combo.contigs.count_table.
+
+Output File Names:
+combo.contigs.pick.count_table
+
+/******************************************/
+
+Output File Names:
+combo.trim.contigs.good.fasta
+combo.trim.contigs.bad.accnos
+combo.contigs.good.count_table
+
+
+It took 141 secs to screen 16375645 sequences.
+
+
+
+
 Using 56 processors.
 
 		Start	End	NBases	Ambigs	Polymer	NumSeqs
