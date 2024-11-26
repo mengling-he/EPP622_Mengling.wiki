@@ -15,6 +15,7 @@ for reference file:
 
 ```
 mkdir rawdata/reference
+cd rawdata/reference
 #download reference
 wget https://mothur.s3.us-east-2.amazonaws.com/wiki/silva.nr_v132.tgz
 
@@ -25,7 +26,7 @@ tar -xvzf silva.nr_v132.tgz
 create folders for analysis:
 
 ```
-cd analysis
+cd ../../analysis
 mkdir 01_contig  
 mkdir 02_improvesequence  
 mkdir 03_alignmemnt  
