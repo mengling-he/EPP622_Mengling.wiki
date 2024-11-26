@@ -5,7 +5,7 @@ Welcome to the EPP622_Mengling wiki!
 
 [[Test #3 Documentation]]
 
-[[Final Project Documentation]]
+[[Finalproject_new]]
 
 
 [[Mothur test]]
