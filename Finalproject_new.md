@@ -312,6 +312,7 @@ combo.trim.contigs.good.unique.summary
 ### 1. for the reference
 
 ```
+cd ../03_alignmemnt/
 ln -s ../../rawdata/reference/silva.nr_v132.align
 ln -s ../../rawdata/reference/silva.nr_v132.tax
 sbatch run_3.1pcrreference.qsh 
