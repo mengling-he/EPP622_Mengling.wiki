@@ -734,3 +734,24 @@ quit()
 
 ## Cluster
 
+```
+cd ../06_cluster
+ln -s ../05_classify/combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.count_table
+ln -s ../05_classify/combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.fasta
+ln -s ../05_classify/combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.nr_v132.wang.pick.taxonomy
+```
+
+### 1. rename the files:
+```
+module load mothur
+mothur 
+mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.count_table, new=final.count_table)
+mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.fasta, new=final.fasta)
+mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.nr_v132.wang.pick.taxonomy, new=final.taxonomy)
+```
+
+### 2.Clustering
+
+
+### 3. save the file 
+
