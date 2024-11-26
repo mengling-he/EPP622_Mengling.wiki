@@ -6,14 +6,27 @@ cd /lustre/isaac/scratch/mhe8/mothur_finaltest
 mkdir analysis  
 mkdir rawdata
 ```
+
+
+
+create folders for analysis:
+```
+cd analysis
+mkdir 01_contig  
+mkdir 02_improvesequence  
+mkdir 03_alignmemnt  
+mkdir 04_precluster  
+mkdir 05_classify  
+mkdir 06_cluster
+```
+
 Download all fastq data into folder raw data.
-
-
 
 
 for reference file:
 
 ```
+cd ..
 mkdir rawdata/reference
 cd rawdata/reference
 #download reference
@@ -22,18 +35,6 @@ wget https://mothur.s3.us-east-2.amazonaws.com/wiki/silva.nr_v132.tgz
 tar -xvzf silva.nr_v132.tgz
 ```
 
-
-create folders for analysis:
-
-```
-cd ../../analysis
-mkdir 01_contig  
-mkdir 02_improvesequence  
-mkdir 03_alignmemnt  
-mkdir 04_precluster  
-mkdir 05_classify  
-mkdir 06_cluster
-```
 
 
 
