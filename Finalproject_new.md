@@ -668,12 +668,15 @@ combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.summ
 
 
 ## Classify
-cd ../05_classify/
+
 
 ### 1. classify
 ```
-ln -s combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.count_table
-ln -s combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.fasta
+cd ../05_classify/
+ln -s ../04_precluster/combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.count_table
+ln -s ../04_precluster/combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.fasta
+ln -s ../03_alignmemnt/silva.fasta
+ln -s ../03_alignmemnt/silva.nr_v132.tax
 sbatch run_5.1classify.qsh
 ```
 where run_5.1classify.qsh is :
