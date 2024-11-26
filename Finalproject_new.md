@@ -15,7 +15,10 @@ for reference file:
 
 ```
 mkdir rawdata/reference
-tar -xzvf silva.nr_v132.tgz
+#download reference
+wget https://mothur.s3.us-east-2.amazonaws.com/wiki/silva.nr_v132.tgz
+
+tar -xvzf silva.nr_v132.tgz
 ```
 
 
