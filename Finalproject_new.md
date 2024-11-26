@@ -734,8 +734,3 @@ quit()
 
 ## Cluster
 
-## Assessing error rates
-
-
-
-## Preparing for analysis
