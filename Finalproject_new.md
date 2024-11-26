@@ -668,8 +668,68 @@ combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.summ
 
 
 ## Classify
+cd ../05_classify/
 
-### 1. 
+### 1. classify
+```
+ln -s combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.count_table
+ln -s combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.fasta
+sbatch run_5.1classify.qsh
+```
+where run_5.1classify.qsh is :
+```
+#!/bin/bash
+#SBATCH -J classify
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 01:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.classify 
+```
+
+
+where mothur.classify:
+```
+classify.seqs(fasta=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.fasta, count=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.count_table, reference=silva.fasta, taxonomy=silva.nr_v132.tax)
+quit()
+```
+
+
+### 2. remove lineage
+```
+sbatch run_5.2remobelineage.qsh
+```
+where run_5.2remobelineage.qsh:
+```
+#!/bin/bash
+#SBATCH -J removelineage
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 01:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.removelin
+```
+
+
+where mothur.removelin:
+```
+remove.lineage(fasta=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.fasta, count=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.count_table, taxonomy=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.nr_v132.wang.taxonomy, taxon=Chloroplast-Mitochondria-unknown-Archaea-Eukaryota)
+quit()
+```
+
+
 
 
 ## Cluster
