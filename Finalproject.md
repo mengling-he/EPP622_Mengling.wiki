@@ -753,7 +753,7 @@ quit()
 ```
 
 ### 2.Clustering
-
+clustering sequences into OTUs:
 ```
 sbatch run_6.1cluster.qsh
 ```
