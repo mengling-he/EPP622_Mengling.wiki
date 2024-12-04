@@ -855,3 +855,4 @@ classify.otu(list=final.opti_mcc.list, count=final.count_table, taxonomy=final.t
 quit()
 ```
 
+Now we can read the .shard file and .cons.taxonomy file in R to do data manipulation.
