@@ -781,6 +781,8 @@ cluster(column=final.dist, count=final.count_table)
 quit()
 ```
 
+### 3. save the file 
+
 Next we want to know how many sequences are in each OTU from each group and we can do this using the [make.shared]command. Here we tell Mothur that we’re really only interested in the 0.03 cutoff level:
 ```
 sbatch run_6.2shared.qsh
@@ -807,6 +809,4 @@ make.shared(list=final.opti_mcc.list, count=final.count_table, label=0.03)
 classify.otu(list=final.opti_mcc.list, count=final.count_table, taxonomy=final.taxonomy, label=0.03)
 quit()
 ```
-
-### 3. save the file 
 
