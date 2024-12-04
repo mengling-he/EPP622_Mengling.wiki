@@ -749,10 +749,64 @@ mothur
 mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.count_table, new=final.count_table)
 mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.fasta, new=final.fasta)
 mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.nr_v132.wang.pick.taxonomy, new=final.taxonomy)
+quit()
 ```
 
 ### 2.Clustering
 
+```
+sbatch run_6.1cluster.qsh
+```
+
+where run_6.1cluster.qsh is:
+
+```#!/bin/bash
+#SBATCH -J cluster)TU
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 01:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.clusterOTU
+```
+where mothur.clusterOTU is :
+```
+dist.seqs(fasta=final.fasta, cutoff=0.03)
+cluster(column=final.dist, count=final.count_table)
+quit()
+```
+
+
+```
+sbatch run_6.2shared.qsh
+```
+where run_6.2shared.qsh is:
+```
+#!/bin/bash
+#SBATCH -J shared&OTU
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=mhe8@vols.utk.edu
+
+module load mothur
+mothur mothur.shared
+```
+where mothur.shared is :
+```
+make.shared(list=final.opti_mcc.list, count=final.count_table, label=0.03)
+classify.otu(list=final.opti_mcc.list, count=final.count_table, taxonomy=final.taxonomy, label=0.03)
+quit()
+```
 
 ### 3. save the file 
 
