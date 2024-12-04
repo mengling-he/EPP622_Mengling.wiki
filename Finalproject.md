@@ -643,26 +643,24 @@ result:
 Using combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.count_table as input file for the count parameter.
 Using combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.fasta as input file for the fasta parameter.
 
-Using 56 processors.
+Using 128 processors.
 
 		Start	End	NBases	Ambigs	Polymer	NumSeqs
 Minimum:	1	1567	240	0	3	1
-2.5%-tile:	1	1567	291	0	4	320657
-25%-tile:	1	1567	292	0	4	3206570
-Median: 	1	1567	292	0	5	6413140
-75%-tile:	1	1567	292	0	5	9619709
-97.5%-tile:	1	1567	293	0	8	12505622
-Maximum:	1	1567	494	0	49	12826278
+2.5%-tile:	1	1567	291	0	4	259223
+25%-tile:	1	1567	292	0	4	2592228
+Median: 	1	1567	292	0	5	5184455
+75%-tile:	1	1567	292	0	5	7776682
+97.5%-tile:	1	1567	293	0	8	10109687
+Maximum:	1	1567	494	0	49	10368909
 Mean:	1	1567	292	0	4
-# of unique seqs:	2625342
-total # of seqs:	12826278
+# of unique seqs:	2524141
+total # of seqs:	10368909
 
-It took 71 secs to summarize 12826278 sequences.
+It took 134 secs to summarize 10368909 sequences.
 
 Output File Names:
 combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.summary
-
-
 ```
 
 
