@@ -1,3 +1,48 @@
+## Download raw sequence files
+### NCBI website
+get the accession list RR_Acc_List_16S.txt and metadata file SraRunTable_16S.csv, and save it them on sphinx "/pickett_sphinx/teaching/EPP622_2024/final/mhe8/raw_data"
+
+### Download sequence data on sphinx
+
+```
+cd /pickett_sphinx/teaching/EPP622_2024/final/mhe8/
+spack load sratoolkit
+prefetch --output-directory /pickett_sphinx/teaching/EPP622_2024/final/mhe8/raw_data/SRRfiles --option-file SRR_Acc_List_16S.txt
+```
+
+### use fasterq-dump to change .sra file to FASTQ files
+```
+cd raw_data
+mkdir fastqfiles
+find ./SRRfiles -name "*.sra" -exec fasterq-dump --split-3 --outdir ./fastqfiles/ {} \;
+```
+
+delete the unpaired reads
+```
+[mhe8@sphinx raw_data]$ echo ./fastqfiles/*_1.fastq | wc -w
+129
+[mhe8@sphinx raw_data]$ echo ./fastqfiles/*_2.fastq | wc -w
+129
+[mhe8@sphinx raw_data]$ echo ./fastqfiles/sra.fastq | wc -w
+1
+[mhe8@sphinx raw_data]$ echo ./fastqfiles/*sra.fastq
+./fastqfiles/SRR19046362.sra.fastq
+```
+
+
+
+
+```
+mv ./fastqfiles/SRR19046362.sra.fastq .
+cd ../analysis
+
+```
+
+
+transfer fastq file to Isaac.
+
+
+
 ## Folder organization and raw data
 Login Isaac,
 
@@ -20,7 +65,6 @@ mkdir 05_classify
 mkdir 06_cluster
 ```
 
-Download all fastq data into folder raw data.
 
 
 for reference file:
@@ -34,6 +78,7 @@ wget https://mothur.s3.us-east-2.amazonaws.com/wiki/silva.nr_v132.tgz
 
 tar -xvzf silva.nr_v132.tgz
 ```
+Download all fastq data from Sphinx into folder ```rawdata/fastqfiles```.
 
 
 
