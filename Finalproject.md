@@ -779,7 +779,7 @@ quit()
 
 
 ## Cluster
-
+Link the needed files:
 ```
 cd ../06_cluster
 ln -s ../05_classify/combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.count_table
@@ -795,10 +795,10 @@ mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.pre
 mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.pick.fasta, new=final.fasta)
 mothur > rename.file(input=combo.trim.contigs.good.unique.good.filter.unique.precluster.denovo.vsearch.nr_v132.wang.pick.taxonomy, new=final.taxonomy)
 quit()
-```
+``` 
 
 ### 2.Clustering
-clustering sequences into OTUs:
+clustering sequences into OTUs (please kindly noted that the code haven't successfully run on Isaac because it's runout, but the code is working since I test it on 2 samples which can be accessed in ```/lustre/isaac/scratch/mhe8/mothur_test```.I will use the abundance matrix downloaded directly from the paper's GitHub since two samples are too small to modeling  ):
 ```
 sbatch run_6.1cluster.qsh
 ```
