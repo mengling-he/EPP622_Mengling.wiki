@@ -10,6 +10,12 @@ spack load sratoolkit
 prefetch --output-directory /pickett_sphinx/teaching/EPP622_2024/final/mhe8/raw_data/SRRfiles --option-file SRR_Acc_List_16S.txt
 ```
 
+Another code (& here is used for parallel):
+```
+awk '{print "prefetch "$1" &"}' SRR_Acc_List_16S.txt > run_prefetch.sh
+sh run_prefetch.sh
+```
+
 ### use fasterq-dump to change .sra file to FASTQ files
 ```
 cd raw_data
